@@ -51,4 +51,16 @@ public class PlacePopulationReportsIT extends DatabaseIT {
         assertEquals("United Kingdom", result.getName());
         assertEquals(59623400L, result.getPopulation());
     }
+
+    // Unknown continent
+    @Test
+    void testUnknownContinent() {
+        PlacePopulationReports reports =
+                new PlacePopulationReports(con);
+
+        PlacePopulation result =
+                reports.getContinentPopulation("Atlantis");
+
+        assertNull(result);
+    }
 }
