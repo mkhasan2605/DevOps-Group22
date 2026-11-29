@@ -131,4 +131,14 @@ public class CapitalReportsIT extends DatabaseIT {
                     capitals.get(i + 1).population());
         }
     }
+    // Unknown continent should return no capital cities
+    @Test
+    public void testUnknownContinentReturnsEmptyList() {
+        CapitalReports reports = new CapitalReports(con);
+
+        ArrayList<CapitalCity> capitals =
+                reports.getCapitalCitiesByContinent("Atlantis");
+
+        assertTrue(capitals.isEmpty());
+    }
 }
