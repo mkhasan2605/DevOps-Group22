@@ -38,4 +38,11 @@ class CapitalReportsTest {
         assertThrows(ReportException.class,
                 () -> reports.getAllCapitalCities());
     }
+    @Test
+    void printCapitalsHandlesNullResults() {
+        ReportPrinter printer = new ReportPrinter();
+
+        assertDoesNotThrow(() ->
+                printer.printCapitals("Test", null));
+    }
 }
