@@ -23,4 +23,18 @@ public class PlacePopulationReportsIT extends DatabaseIT {
         assertEquals("Asia", result.getName());
         assertEquals(3705025700L, result.getPopulation());
     }
+
+    // R28 - Population of a region
+    @Test
+    void testRegionPopulation() {
+        PlacePopulationReports reports =
+                new PlacePopulationReports(con);
+
+        PlacePopulation result =
+                reports.getRegionPopulation("Southeast Asia");
+
+        assertNotNull(result);
+        assertEquals("Southeast Asia", result.getName());
+        assertEquals(518541000L, result.getPopulation());
+    }
 }
