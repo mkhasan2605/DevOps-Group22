@@ -1,0 +1,15 @@
+package com.napier.devops;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+class PlacePopulationReportsTest {
+
+    @Test
+    void returnsNullForNullContinentName() {
+        PlacePopulationReports reports =
+                new PlacePopulationReports(null);
+
+        assertNull(reports.getContinentPopulation(null));
+    }
+}
