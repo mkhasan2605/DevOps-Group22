@@ -75,4 +75,16 @@ public class PlacePopulationReportsIT extends DatabaseIT {
 
         assertNull(result);
     }
+
+    // Unknown country
+    @Test
+    void testUnknownCountry() {
+        PlacePopulationReports reports =
+                new PlacePopulationReports(con);
+
+        PlacePopulation result =
+                reports.getCountryPopulation("Atlantis");
+
+        assertNull(result);
+    }
 }
