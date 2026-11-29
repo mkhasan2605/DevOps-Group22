@@ -31,4 +31,11 @@ class CapitalReportsTest {
         assertTrue(reports.getTopNCapitalCitiesRegion("Southeast Asia", 0).isEmpty());
         assertTrue(reports.getTopNCapitalCitiesRegion("Southeast Asia", -1).isEmpty());
     }
+    @Test
+    void allCapitalCitiesThrowsWhenConnectionIsNull() {
+        CapitalReports reports = new CapitalReports(null);
+
+        assertThrows(ReportException.class,
+                () -> reports.getAllCapitalCities());
+    }
 }
