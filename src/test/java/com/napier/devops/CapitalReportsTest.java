@@ -17,4 +17,11 @@ class CapitalReportsTest {
         assertTrue(reports.getTopNCapitalCitiesWorld(0).isEmpty());
         assertTrue(reports.getTopNCapitalCitiesWorld(-1).isEmpty());
     }
+    @Test
+    void continentReportReturnsEmptyListForInvalidN() {
+        CapitalReports reports = new CapitalReports(null);
+
+        assertTrue(reports.getTopNCapitalCitiesContinent("Asia", 0).isEmpty());
+        assertTrue(reports.getTopNCapitalCitiesContinent("Asia", -1).isEmpty());
+    }
 }
