@@ -16,4 +16,11 @@ class CapitalCityTest {
 
         assertEquals("Seoul", city.name());
     }
+    @Test
+    void countryReturnsExpectedValue() {
+        CapitalCity city = new CapitalCity(
+                "Seoul", "South Korea", 9981619);
+
+        assertEquals("South Korea", city.country());
+    }
 }
