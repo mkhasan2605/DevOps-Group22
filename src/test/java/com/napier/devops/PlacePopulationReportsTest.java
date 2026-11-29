@@ -20,4 +20,12 @@ class PlacePopulationReportsTest {
 
         assertNull(reports.getContinentPopulation("   "));
     }
+
+    @Test
+    void returnsNullForBlankRegionName() {
+        PlacePopulationReports reports =
+                new PlacePopulationReports(null);
+
+        assertNull(reports.getRegionPopulation("   "));
+    }
 }
