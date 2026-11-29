@@ -2,8 +2,6 @@ package com.napier.devops;
 
 import org.junit.jupiter.api.Test;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
