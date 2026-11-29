@@ -2,6 +2,7 @@ package com.napier.devops;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PlacePopulationReportsTest {
 
@@ -35,5 +36,14 @@ class PlacePopulationReportsTest {
                 new PlacePopulationReports(null);
 
         assertNull(reports.getCountryPopulation("   "));
+    }
+
+    @Test
+    void throwsExceptionForNullDatabaseConnection() {
+        PlacePopulationReports reports =
+                new PlacePopulationReports(null);
+
+        assertThrows(ReportException.class,
+                () -> reports.getContinentPopulation("Asia"));
     }
 }
