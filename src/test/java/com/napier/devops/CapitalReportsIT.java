@@ -16,93 +16,61 @@ public class CapitalReportsIT extends DatabaseIT {
 
     // R17 - All capital cities in the world
     @Test
-    public void testAllCapitalCities() throws Exception {
+    public void testAllCapitalCities() {
+        CapitalReports reports = new CapitalReports(con);
 
-        String url = "jdbc:mysql://localhost:33060/world"
-                + "?allowPublicKeyRetrieval=true&useSSL=false";
+        ArrayList<CapitalCity> capitals =
+                reports.getAllCapitalCities();
 
-        try (Connection con = DriverManager.getConnection(
-                url, "root", "example")) {
+        assertEquals(232, capitals.size());
 
-            CapitalReports reports = new CapitalReports(con);
+        assertEquals("Seoul", capitals.get(0).name());
+        assertEquals("South Korea", capitals.get(0).country());
+        assertEquals(9981619, capitals.get(0).population());
 
-            ArrayList<CapitalCity> capitals =
-                    reports.getAllCapitalCities();
-
-            // Check the total number of capitals
-            assertEquals(232, capitals.size());
-
-            // Check the first capital city
-            assertEquals("Seoul", capitals.get(0).name());
-            assertEquals("South Korea", capitals.get(0).country());
-            assertEquals(9981619, capitals.get(0).population());
-
-            // Check that all capitals are sorted by population
-            for (int i = 0; i < capitals.size() - 1; i++) {
-                assertTrue(
-                        capitals.get(i).population() >=
-                                capitals.get(i + 1).population()
-                );
-            }
+        for (int i = 0; i < capitals.size() - 1; i++) {
+            assertTrue(capitals.get(i).population() >=
+                    capitals.get(i + 1).population());
         }
     }
 
     // R18 - All capital cities in a continent
     @Test
-    public void testCapitalCitiesByContinent() throws Exception {
+    public void testCapitalCitiesByContinent() {
+        CapitalReports reports = new CapitalReports(con);
 
-        String url = "jdbc:mysql://localhost:33060/world"
-                + "?allowPublicKeyRetrieval=true&useSSL=false";
+        ArrayList<CapitalCity> capitals =
+                reports.getCapitalCitiesByContinent("Asia");
 
-        try (Connection con = DriverManager.getConnection(
-                url, "root", "example")) {
+        assertEquals(51, capitals.size());
 
-            CapitalReports reports = new CapitalReports(con);
+        assertEquals("Seoul", capitals.get(0).name());
+        assertEquals("South Korea", capitals.get(0).country());
+        assertEquals(9981619, capitals.get(0).population());
 
-            ArrayList<CapitalCity> capitals =
-                    reports.getCapitalCitiesByContinent("Asia");
-
-            // Check the total number of Asian capitals
-            assertEquals(51, capitals.size());
-
-            // Check the first capital
-            assertEquals("Seoul", capitals.get(0).name());
-            assertEquals("South Korea", capitals.get(0).country());
-            assertEquals(9981619, capitals.get(0).population());
-
-            // Check descending population order
-            for (int i = 0; i < capitals.size() - 1; i++) {
-                assertTrue(
-                        capitals.get(i).population() >=
-                                capitals.get(i + 1).population()
-                );
-            }
+        for (int i = 0; i < capitals.size() - 1; i++) {
+            assertTrue(capitals.get(i).population() >=
+                    capitals.get(i + 1).population());
         }
     }
+
     // R19 - All capital cities in a region
     @Test
-    public void testCapitalCitiesByRegion() throws Exception {
+    public void testCapitalCitiesByRegion() {
+        CapitalReports reports = new CapitalReports(con);
 
-        String url = "jdbc:mysql://localhost:33060/world"
-                + "?allowPublicKeyRetrieval=true&useSSL=false";
+        ArrayList<CapitalCity> capitals =
+                reports.getCapitalCitiesByRegion("Southeast Asia");
 
-        try (Connection con = DriverManager.getConnection(
-                url, "root", "example")) {
+        assertEquals(11, capitals.size());
 
-            CapitalReports reports = new CapitalReports(con);
+        assertEquals("Jakarta", capitals.get(0).name());
+        assertEquals("Indonesia", capitals.get(0).country());
+        assertEquals(9604900, capitals.get(0).population());
 
-            ArrayList<CapitalCity> capitals =
-                    reports.getCapitalCitiesByRegion("Southeast Asia");
-
-            assertEquals(11, capitals.size());
-            assertEquals("Jakarta", capitals.get(0).name());
-            assertEquals("Indonesia", capitals.get(0).country());
-            assertEquals(9604900, capitals.get(0).population());
-
-            for (int i = 0; i < capitals.size() - 1; i++) {
-                assertTrue(capitals.get(i).population() >=
-                        capitals.get(i + 1).population());
-            }
+        for (int i = 0; i < capitals.size() - 1; i++) {
+            assertTrue(capitals.get(i).population() >=
+                    capitals.get(i + 1).population());
         }
     }
 
