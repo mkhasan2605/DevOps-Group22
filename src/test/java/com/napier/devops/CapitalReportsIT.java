@@ -7,13 +7,12 @@ import java.sql.DriverManager;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 /**
  * Integration tests for CapitalReports (UC03, R17-R22).
- * These need the world database running on localhost:33060, so they are named *IT
- * and are not run by "mvn package".
+ * Uses the shared database connection provided by DatabaseIT.
+ * Requires the world database to be running through Docker.
  */
-public class CapitalReportsIT {
+public class CapitalReportsIT extends DatabaseIT {
 
     // R17 - All capital cities in the world
     @Test
