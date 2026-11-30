@@ -10,5 +10,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * without requiring a running database.
  */
 class QueryRunnerTest {
+    @Test
+    void zeroLimitIsInvalid() {
+        assertFalse(QueryRunner.isValidLimit(0));
+    }
 
+    @Test
+    void negativeLimitIsInvalid() {
+        assertFalse(QueryRunner.isValidLimit(-1));
+    }
 }
