@@ -9,5 +9,12 @@ import static org.junit.jupiter.api.Assertions.*;
  * city reports R07-R16.
  */
 class CityTest {
+    @Test
+    void nameReturnsExpectedValue() {
+        City city = new City(
+                "Edinburgh", "United Kingdom",
+                "Scotland", 450180);
 
+        assertEquals("Edinburgh", city.getName());
+    }
 }
