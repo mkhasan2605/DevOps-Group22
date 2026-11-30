@@ -1,5 +1,5 @@
-# CI: start the world database, build the jar and run unit and integration tests with Maven,
-# then run the app in Docker against the database.
+# CI: three jobs run in parallel. Unit tests, integration tests against the world database,
+# and a build that runs the app in Docker against the database.
 # On master only, a deploy job then publishes the reports to the output branch and releases app.jar.
 # The app's database location (db:3306) and start-up delay are set by the ENTRYPOINT in the Dockerfile.
 name: CI
@@ -9,7 +9,31 @@ on:
   pull_request:
 
 jobs:
-  build:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run unit tests
+        run: mvn -B test --file pom.xml
+
+      - name: Upload unit test coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: target/site/jacoco/jacoco.xml
+          flags: unit
+          fail_ci_if_error: false
+
+  integration-tests:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out code
@@ -26,16 +50,36 @@ jobs:
       - name: Start database
         run: docker compose up -d --wait db
 
-      - name: Build jar and run unit and integration tests
-        run: mvn -B verify --file pom.xml
+      - name: Run integration tests
+        run: mvn -B verify -DskipUnitTests=true --file pom.xml
 
-      # Merged unit + integration test coverage from JaCoCo, shown by the README coverage badge.
-      - name: Upload coverage to Codecov
+      - name: Upload integration test coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: target/site/jacoco-merged/jacoco.xml
+          files: target/site/jacoco-it/jacoco.xml
+          flags: integration
           fail_ci_if_error: false
+
+      - name: Clean up
+        if: always()
+        run: docker compose down -v
+
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build jar
+        run: mvn -B package -DskipTests --file pom.xml
 
       - name: Run app against database
         run: docker compose up --build --exit-code-from app
@@ -67,9 +111,9 @@ jobs:
         if: always()
         run: docker compose down -v
 
-  # Runs only for pushes to master, and only after the build and all tests pass.
+  # Runs only for pushes to master, and only after all three jobs pass.
   deploy:
-    needs: build
+    needs: [unit-tests, integration-tests, build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     permissions:
