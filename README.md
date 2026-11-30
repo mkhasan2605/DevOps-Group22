@@ -3,7 +3,7 @@
 [![Build – develop](https://img.shields.io/github/actions/workflow/status/mkhasan2605/DevOps-Group22/main.yml?branch=develop&label=build%20%28develop%29)](https://github.com/mkhasan2605/DevOps-Group22/actions/workflows/main.yml?query=branch%3Adevelop)
 [![Release](https://img.shields.io/github/v/release/mkhasan2605/DevOps-Group22)](https://github.com/mkhasan2605/DevOps-Group22/releases)
 [![License](https://img.shields.io/github/license/mkhasan2605/DevOps-Group22)](LICENSE)
-<!-- Code coverage badge (master): added for Code Review 2 (JaCoCo + Codecov) -->
+[![Coverage – master](https://img.shields.io/codecov/c/github/mkhasan2605/DevOps-Group22/master?label=coverage%20%28master%29)](https://codecov.io/gh/mkhasan2605/DevOps-Group22/branch/master)
 
 ## Project Overview
 
@@ -51,7 +51,7 @@ DevOps-Group22/
 ├── .github/
 │   ├── CODEOWNERS
 │   ├── pull_request_template.md    # Checklist added to every new PR
-│   └── workflows/main.yml          # CI: Maven build, then run the app against MySQL in Docker
+│   └── workflows/main.yml          # CI: build, tests, coverage upload, then run the app in Docker
 ├── db/
 │   ├── Dockerfile                  # MySQL 8.4 image that loads world.sql on first start
 │   └── world.sql
@@ -70,6 +70,7 @@ DevOps-Group22/
 │   │   ├── PlacePopulationReports.java  # UC05  R26-R31  (PlacePopulation)
 │   │   └── LanguageReports.java    # UC06  R32      (LanguageReport)
 │   └── test/java/com/napier/devops/
+├── codecov.yml                     # Codecov settings for the coverage report
 ├── docker-compose.yml
 ├── Dockerfile                      # Runs target/app.jar against the db service
 ├── pom.xml

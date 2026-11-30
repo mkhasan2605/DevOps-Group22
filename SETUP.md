@@ -265,6 +265,12 @@ New integration test classes should `extend DatabaseIT`, which opens one connect
 
 **Success check:** the tests actually ran (the summary shows the expected number of tests) and none failed. A green build with zero tests is not evidence that anything was tested.
 
+### 9.3 Code coverage
+
+`mvn verify` also measures code coverage with JaCoCo. Unit and integration test coverage are recorded separately and merged into one report. Open `target/site/jacoco-merged/index.html` in a browser to see which lines are tested.
+
+CI uploads the same report to [Codecov](https://codecov.io/gh/mkhasan2605/DevOps-Group22). The coverage badge in the README shows the figure for `master`.
+
 ## 10. Configure and verify the MySQL database
 
 The application uses the coursework `world` database (`db/world.sql`), run locally in Docker. No external database or VPN is needed.
@@ -352,15 +358,16 @@ The workflow in `.github/workflows/main.yml` runs on every push and pull request
 1. Sets up Java 17 (Temurin).
 2. Starts the world database with `docker compose up -d --wait db` and waits until it is healthy.
 3. Runs `mvn -B verify`, which builds the jar and runs the unit tests and the `*IT` integration tests against the database.
-4. Runs `docker compose up --build --exit-code-from app`, so the app runs every report against the real database.
-5. Uploads the R07-R11 report files as the **city-reports** artifact. Download it from the run's summary page under *Artifacts*.
-6. Runs `docker compose down -v` to clean up, even if an earlier step failed.
+4. Uploads the merged JaCoCo coverage report to Codecov, using the `CODECOV_TOKEN` repository secret.
+5. Runs `docker compose up --build --exit-code-from app`, so the app runs every report against the real database.
+6. Uploads the R07-R11 report files as the **city-reports** artifact. Download it from the run's summary page under *Artifacts*.
+7. Runs `docker compose down -v` to clean up, even if an earlier step failed.
 
 To check a run:
 
 1. Open the repository on GitHub and select **Actions**.
 2. Open the run for your latest commit.
-3. If a step failed, open it and read the log. A failure in step 3 means a test failed; a failure in step 4 usually means a report query failed or the app could not connect.
+3. If a step failed, open it and read the log. A failure in step 3 means a test failed; a failure in step 5 usually means a report query failed or the app could not connect.
 
 **Success check:** the run for your latest commit is green.
 
