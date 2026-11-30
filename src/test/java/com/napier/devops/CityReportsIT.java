@@ -49,6 +49,28 @@ class CityReportsIT extends DatabaseIT {
         assertTrue(text.contains(TOTAL));
     }
 
+    @Test
+    void regionCountryAndDistrictReportsListEveryCity() throws IOException {
+        CityReports reports = new CityReports(con, tempDir);
+        reports.reportCitiesByRegion();
+        reports.reportCitiesByCountry();
+        reports.reportCitiesByDistrict();
+
+        String region = read("R09_Cities_By_Region.txt");
+        String country = read("R10_Cities_By_Country.txt");
+        String district = read("R11_Cities_By_District.txt");
+        assertTrue(region.contains("GROUP: Southeast Asia") && region.contains(TOTAL));
+        assertTrue(country.contains("GROUP: United Kingdom") && country.contains(TOTAL));
+        assertTrue(district.contains("GROUP: England") && district.contains(TOTAL));
+    }
+
+    @Test
+    void blankDistrictsAreReportedAsUnknown() throws IOException {
+        new CityReports(con, tempDir).reportCitiesByDistrict();
+
+        assertTrue(read("R11_Cities_By_District.txt").contains("GROUP: Unknown"));
+    }
+
     private String read(String fileName) throws IOException {
         return Files.readString(tempDir.resolve(fileName));
     }
