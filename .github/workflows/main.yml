@@ -81,3 +81,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: deploy-files
+
+      - name: Publish reports to the output branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: output
+          folder: reports
+          clean: true
