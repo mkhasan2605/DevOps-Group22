@@ -24,4 +24,10 @@ class QueryRunnerTest {
     void positiveLimitIsValid() {
         assertTrue(QueryRunner.isValidLimit(1));
     }
+
+    @Test
+    void queryThrowsWhenConnectionIsNull() {
+        assertThrows(ReportException.class, () ->
+                QueryRunner.query(null, "SELECT 1", rs -> 1));
+    }
 }
