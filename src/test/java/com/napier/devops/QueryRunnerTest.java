@@ -19,4 +19,9 @@ class QueryRunnerTest {
     void negativeLimitIsInvalid() {
         assertFalse(QueryRunner.isValidLimit(-1));
     }
+
+    @Test
+    void positiveLimitIsValid() {
+        assertTrue(QueryRunner.isValidLimit(1));
+    }
 }
