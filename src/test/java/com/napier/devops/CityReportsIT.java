@@ -71,6 +71,17 @@ class CityReportsIT extends DatabaseIT {
         assertTrue(read("R11_Cities_By_District.txt").contains("GROUP: Unknown"));
     }
 
+    @Test
+    void runAllReportsWritesAllFiveFiles() {
+        new CityReports(con, tempDir).runAllReports();
+
+        assertTrue(Files.exists(tempDir.resolve("R07_All_Cities.txt")));
+        assertTrue(Files.exists(tempDir.resolve("R08_Cities_By_Continent.txt")));
+        assertTrue(Files.exists(tempDir.resolve("R09_Cities_By_Region.txt")));
+        assertTrue(Files.exists(tempDir.resolve("R10_Cities_By_Country.txt")));
+        assertTrue(Files.exists(tempDir.resolve("R11_Cities_By_District.txt")));
+    }
+
     private String read(String fileName) throws IOException {
         return Files.readString(tempDir.resolve(fileName));
     }
