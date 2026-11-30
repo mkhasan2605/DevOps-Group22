@@ -18,4 +18,9 @@ class CityReportsTest {
         assertThrows(ReportException.class,
                 () -> reports.reportAllCities());
     }
+    @Test
+    void constructorThrowsWhenOutputDirectoryIsNull() {
+        assertThrows(NullPointerException.class,
+                () -> new CityReports(null, null));
+    }
 }
