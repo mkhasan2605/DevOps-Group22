@@ -39,6 +39,16 @@ class CityReportsIT extends DatabaseIT {
         assertTrue(mumbai > 0 && mumbai < seoul);
     }
 
+    @Test
+    void continentReportGroupsByContinent() throws IOException {
+        new CityReports(con, tempDir).reportCitiesByContinent();
+
+        String text = read("R08_Cities_By_Continent.txt");
+        assertTrue(text.contains("GROUP: Asia"));
+        assertTrue(text.contains("Cities in this group: 1766"));
+        assertTrue(text.contains(TOTAL));
+    }
+
     private String read(String fileName) throws IOException {
         return Files.readString(tempDir.resolve(fileName));
     }
