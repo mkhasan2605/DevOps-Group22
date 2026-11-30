@@ -371,6 +371,23 @@ To check a run:
 
 **Success check:** the run for your latest commit is green.
 
+### 12.1 Deployment (master only)
+
+When a commit is pushed or merged to `master`, the build job also saves the console output of every report as `reports/console-reports.txt`. If the build and all tests pass, a second **deploy** job then:
+
+1. Publishes the `reports/` folder (the R07-R11 files and `console-reports.txt`) to the [`output`](https://github.com/mkhasan2605/DevOps-Group22/tree/output) branch, replacing the previous files.
+2. Creates a pre-release named **Build N** with `app.jar` attached, on the [Releases](https://github.com/mkhasan2605/DevOps-Group22/releases) page.
+
+Pushes to other branches and pull requests never deploy. Versioned releases such as `v1.0.0` are created by hand from `master` and are not pre-releases, so the README release badge shows them.
+
+To run a deployed jar, start the database ([10.1](#101-start-the-database)) and run:
+
+```powershell
+java -jar app.jar
+```
+
+**Success check:** after a merge to `master`, the deploy job is green, the `output` branch has the latest report files and the newest **Build N** release has `app.jar` attached.
+
 ## 13. Use the team Git workflow
 
 ### 13.1 Start a task

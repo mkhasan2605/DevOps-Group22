@@ -51,7 +51,7 @@ DevOps-Group22/
 ├── .github/
 │   ├── CODEOWNERS
 │   ├── pull_request_template.md    # Checklist added to every new PR
-│   └── workflows/main.yml          # CI: build, tests, coverage upload, then run the app in Docker
+│   └── workflows/main.yml          # CI: build, test, coverage, run app; deploy on master
 ├── db/
 │   ├── Dockerfile                  # MySQL 8.4 image that loads world.sql on first start
 │   └── world.sql
