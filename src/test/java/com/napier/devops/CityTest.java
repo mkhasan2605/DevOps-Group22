@@ -42,4 +42,15 @@ class CityTest {
 
         assertEquals(450180, city.getPopulation());
     }
+    @Test
+    void toStringContainsCityAndCountry() {
+        City city = new City(
+                "Edinburgh", "United Kingdom",
+                "Scotland", 450180);
+
+        String result = city.toString();
+
+        assertTrue(result.contains("Edinburgh"));
+        assertTrue(result.contains("United Kingdom"));
+    }
 }
