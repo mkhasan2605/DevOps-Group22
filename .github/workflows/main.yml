@@ -65,3 +65,19 @@ jobs:
       - name: Clean up
         if: always()
         run: docker compose down -v
+
+  # Runs only for pushes to master, and only after the build and all tests pass.
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Download files from the build
+        uses: actions/download-artifact@v8
+        with:
+          name: deploy-files
