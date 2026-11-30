@@ -87,4 +87,64 @@ public class PlacePopulationReportsIT extends DatabaseIT {
 
         assertNull(result);
     }
+
+    // R26 - Population of the world
+    @Test
+    void testWorldPopulation() {
+        PlacePopulation result = new PlacePopulationReports(con).getWorldPopulation();
+
+        assertEquals("World", result.getName());
+        assertEquals(6078749450L, result.getPopulation());
+    }
+
+    // R30 - Population of a district
+    @Test
+    void testDistrictPopulation() {
+        PlacePopulation result = new PlacePopulationReports(con)
+                .getDistrictPopulation("England", "United Kingdom");
+
+        assertNotNull(result);
+        assertEquals("England, United Kingdom", result.getName());
+        assertEquals(19978543L, result.getPopulation());
+    }
+
+    // R30 - a district name in the wrong country is not found
+    @Test
+    void testDistrictInWrongCountry() {
+        PlacePopulation result = new PlacePopulationReports(con)
+                .getDistrictPopulation("England", "France");
+
+        assertNull(result);
+    }
+
+    // R31 - Population of a city
+    @Test
+    void testCityPopulation() {
+        PlacePopulation result = new PlacePopulationReports(con)
+                .getCityPopulation("Edinburgh", "United Kingdom");
+
+        assertNotNull(result);
+        assertEquals("Edinburgh, United Kingdom", result.getName());
+        assertEquals(450180L, result.getPopulation());
+    }
+
+    // R31 - the country picks the right city when names are shared
+    @Test
+    void testCityNameSharedByCountries() {
+        PlacePopulation result = new PlacePopulationReports(con)
+                .getCityPopulation("Hamilton", "Canada");
+
+        assertNotNull(result);
+        assertEquals("Hamilton, Canada", result.getName());
+        assertEquals(335614L, result.getPopulation());
+    }
+
+    // R31 - Unknown city
+    @Test
+    void testUnknownCity() {
+        PlacePopulation result = new PlacePopulationReports(con)
+                .getCityPopulation("Atlantis", "United Kingdom");
+
+        assertNull(result);
+    }
 }
