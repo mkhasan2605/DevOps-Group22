@@ -17,4 +17,12 @@ class CityTest {
 
         assertEquals("Edinburgh", city.getName());
     }
+    @Test
+    void countryReturnsExpectedValue() {
+        City city = new City(
+                "Edinburgh", "United Kingdom",
+                "Scotland", 450180);
+
+        assertEquals("United Kingdom", city.getCountry());
+    }
 }
