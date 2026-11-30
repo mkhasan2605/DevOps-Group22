@@ -13,6 +13,10 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Set to true to run only the integration tests: mvn verify -DskipUnitTests=true.
+             It follows -DskipTests, so that still skips every test. -->
+        <skipTests>false</skipTests>
+        <skipUnitTests>${skipTests}</skipUnitTests>
     </properties>
 
     <dependencies>
@@ -38,6 +42,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.3</version>
+                <configuration>
+                    <skipTests>${skipUnitTests}</skipTests>
+                </configuration>
             </plugin>
 
             <!-- Run *IT integration tests in "mvn verify". They need the database: docker compose up -d db -->
