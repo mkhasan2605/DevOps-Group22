@@ -28,6 +28,14 @@ jobs:
       - name: Build jar and run unit and integration tests
         run: mvn -B verify --file pom.xml
 
+      # Merged unit + integration test coverage from JaCoCo, shown by the README coverage badge.
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: target/site/jacoco-merged/jacoco.xml
+          fail_ci_if_error: false
+
       - name: Run app against database
         run: docker compose up --build --exit-code-from app
 
