@@ -72,4 +72,47 @@ class PlacePopulationReportsTest {
             System.setOut(originalOut);
         }
     }
+
+    @Test
+    void worldPopulationWithNullConnectionThrows() {
+        PlacePopulationReports reports = new PlacePopulationReports(null);
+
+        assertThrows(ReportException.class, reports::getWorldPopulation);
+    }
+
+    @Test
+    void returnsNullForBlankDistrictName() {
+        PlacePopulationReports reports = new PlacePopulationReports(null);
+
+        assertNull(reports.getDistrictPopulation("   ", "United Kingdom"));
+    }
+
+    @Test
+    void returnsNullForMissingDistrictCountry() {
+        PlacePopulationReports reports = new PlacePopulationReports(null);
+
+        assertNull(reports.getDistrictPopulation("England", null));
+    }
+
+    @Test
+    void returnsNullForNullCityName() {
+        PlacePopulationReports reports = new PlacePopulationReports(null);
+
+        assertNull(reports.getCityPopulation(null, "United Kingdom"));
+    }
+
+    @Test
+    void returnsNullForBlankCityCountry() {
+        PlacePopulationReports reports = new PlacePopulationReports(null);
+
+        assertNull(reports.getCityPopulation("Edinburgh", "  "));
+    }
+
+    @Test
+    void cityPopulationWithNullConnectionThrows() {
+        PlacePopulationReports reports = new PlacePopulationReports(null);
+
+        assertThrows(ReportException.class,
+                () -> reports.getCityPopulation("Edinburgh", "United Kingdom"));
+    }
 }
