@@ -129,8 +129,9 @@ The use case descriptions are in [`docs/use-cases`](docs/use-cases), with an ove
 > **Where to find the R07-R11 reports:** these reports list all 4,079 cities, so they are written
 > to text files instead of the console, and `reports/` is not committed to Git. Every CI run
 > uploads the five files: open [Actions](https://github.com/mkhasan2605/DevOps-Group22/actions),
-> select a run and download **city-reports** under *Artifacts*. The README screenshots show the
-> start of each file.
+> select a run and download **city-reports** under *Artifacts*. Each `master` build also publishes
+> them, with the console reports, to the [`output`](https://github.com/mkhasan2605/DevOps-Group22/tree/output)
+> branch. The README screenshots show the start of each file.
 
 **32 requirements of 32 have been implemented, which is 100%.**
 
