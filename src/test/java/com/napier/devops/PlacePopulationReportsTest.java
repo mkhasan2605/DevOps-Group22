@@ -3,6 +3,7 @@ package com.napier.devops;
 import org.junit.jupiter.api.Test;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -60,13 +61,14 @@ class PlacePopulationReportsTest {
 
         PrintStream originalOut = System.out;
 
-        try {
-            System.setOut(new PrintStream(output));
+        try (PrintStream capture =
+                new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(capture);
 
             printer.printPlacePopulation(
                     "Population Report", null);
 
-            assertTrue(output.toString()
+            assertTrue(output.toString(StandardCharsets.UTF_8)
                     .contains("No data found."));
         } finally {
             System.setOut(originalOut);

@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Integration tests for PlacePopulationReports (R27-R29).
  */
-public class PlacePopulationReportsIT extends DatabaseIT {
+class PlacePopulationReportsIT extends DatabaseIT {
 
     // R27 - Population of a continent
     @Test

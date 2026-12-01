@@ -31,7 +31,7 @@ See [Functional Requirements and Evidence](#functional-requirements-and-evidence
 | Sandi Tun      | 40841071             | Sandiisme            |
 | Shan Htet Aung | 40841087             | yashiroexe123456-cmd |
 | Kyaw Zin Hein  | 40840483             | raysharris822-sketch |
-| Ye Yint Aung   | 40840498             | YeYintAung           |
+| Ye Yint Aung   | 40840498             | YeYintAungg          |
 
 ## Technologies
 
@@ -75,6 +75,7 @@ DevOps-Group22/
 ├── Dockerfile                      # Runs target/app.jar against the db service
 ├── pom.xml
 ├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md                 # How the team branches, tests and reviews
 ├── LICENSE
 ├── README.md
 └── SETUP.md
@@ -105,7 +106,7 @@ with no arguments; it connects to `localhost:33060`.
 
 Found a bug? Report it with **Issues → New issue → Bug report**. The template asks for the steps to reproduce, the expected and actual results, and your environment, and adds the `bug` label.
 
-See [SETUP.md](SETUP.md) for commands and further detail.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the team conventions and [SETUP.md](SETUP.md) for commands and further detail.
 
 ## Use Cases
 
@@ -129,9 +130,9 @@ The use case descriptions are in [`docs/use-cases`](docs/use-cases), with an ove
 > select a run and download **city-reports** under *Artifacts*. The README screenshots show the
 > start of each file.
 
-**32 of 32 requirements met (100%).**
+**32 requirements of 32 have been implemented, which is 100%.**
 
-| ID  | Requirement                                                                                                                   | Met | Screenshot                           |
+| ID  | Name                                                                                                                          | Met | Screenshot                           |
 |-----|-------------------------------------------------------------------------------------------------------------------------------|-----|--------------------------------------|
 | R01 | All countries worldwide, ordered by population descending                                                                     | Yes | [View](docs/screenshots/R-01.jpg)    |
 | R02 | All countries in a continent, ordered by population descending                                                                | Yes | [View](docs/screenshots/R-02.jpg)    |

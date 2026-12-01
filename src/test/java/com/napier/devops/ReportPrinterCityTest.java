@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
  * Unit tests for printing city reports in ReportPrinter.
  * Verifies that null, empty, and valid city lists print without throwing exceptions.
  */
-public class ReportPrinterCityTest {
+class ReportPrinterCityTest {
 
     @Test
     void printCitiesWithNullListDoesNotThrow() {
