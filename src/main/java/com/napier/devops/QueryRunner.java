@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Shared JDBC helper for the report classes.
@@ -45,12 +46,12 @@ final class QueryRunner {
      * @return the mapped rows; empty only if the query matched nothing
      * @throws ReportException if there is no connection or the query fails
      */
-    static <T> ArrayList<T> query(Connection con, String sql, RowMapper<T> mapper,
+    static <T> List<T> query(Connection con, String sql, RowMapper<T> mapper,
             Object... params) {
         if (con == null) {
             throw new ReportException("Not connected to the database", null);
         }
-        ArrayList<T> results = new ArrayList<>();
+        List<T> results = new ArrayList<>();
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
             for (int i = 0; i < params.length; i++) {
                 stmt.setObject(i + 1, params[i]);

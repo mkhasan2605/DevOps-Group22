@@ -2,7 +2,7 @@ package com.napier.devops;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -20,8 +20,8 @@ public class CityReportsTopNTest {
     void topNCitiesWorldReturnsEmptyListForZeroAndNegative() {
         CityReports reports = new CityReports(null);
 
-        ArrayList<City> zeroResult = reports.getTopNCitiesWorld(0);
-        ArrayList<City> negativeResult = reports.getTopNCitiesWorld(-1);
+        List<City> zeroResult = reports.getTopNCitiesWorld(0);
+        List<City> negativeResult = reports.getTopNCitiesWorld(-1);
 
         assertTrue(zeroResult.isEmpty());
         assertTrue(negativeResult.isEmpty());
@@ -32,8 +32,8 @@ public class CityReportsTopNTest {
     void topNCitiesContinentReturnsEmptyListForZeroAndNegative() {
         CityReports reports = new CityReports(null);
 
-        ArrayList<City> zeroResult = reports.getTopNCitiesContinent("Asia", 0);
-        ArrayList<City> negativeResult = reports.getTopNCitiesContinent("Asia", -1);
+        List<City> zeroResult = reports.getTopNCitiesContinent("Asia", 0);
+        List<City> negativeResult = reports.getTopNCitiesContinent("Asia", -1);
 
         assertTrue(zeroResult.isEmpty());
         assertTrue(negativeResult.isEmpty());
@@ -44,8 +44,8 @@ public class CityReportsTopNTest {
     void topNCitiesRegionReturnsEmptyListForZeroAndNegative() {
         CityReports reports = new CityReports(null);
 
-        ArrayList<City> zeroResult = reports.getTopNCitiesRegion("Western Europe", 0);
-        ArrayList<City> negativeResult = reports.getTopNCitiesRegion("Western Europe", -1);
+        List<City> zeroResult = reports.getTopNCitiesRegion("Western Europe", 0);
+        List<City> negativeResult = reports.getTopNCitiesRegion("Western Europe", -1);
 
         assertTrue(zeroResult.isEmpty());
         assertTrue(negativeResult.isEmpty());
@@ -56,8 +56,8 @@ public class CityReportsTopNTest {
     void topNCitiesCountryReturnsEmptyListForZeroAndNegative() {
         CityReports reports = new CityReports(null);
 
-        ArrayList<City> zeroResult = reports.getTopNCitiesCountry("United Kingdom", 0);
-        ArrayList<City> negativeResult = reports.getTopNCitiesCountry("United Kingdom", -1);
+        List<City> zeroResult = reports.getTopNCitiesCountry("United Kingdom", 0);
+        List<City> negativeResult = reports.getTopNCitiesCountry("United Kingdom", -1);
 
         assertTrue(zeroResult.isEmpty());
         assertTrue(negativeResult.isEmpty());
@@ -68,8 +68,8 @@ public class CityReportsTopNTest {
     void topNCitiesDistrictReturnsEmptyListForZeroAndNegative() {
         CityReports reports = new CityReports(null);
 
-        ArrayList<City> zeroResult = reports.getTopNCitiesDistrict("England", 0);
-        ArrayList<City> negativeResult = reports.getTopNCitiesDistrict("England", -1);
+        List<City> zeroResult = reports.getTopNCitiesDistrict("England", 0);
+        List<City> negativeResult = reports.getTopNCitiesDistrict("England", -1);
 
         assertTrue(zeroResult.isEmpty());
         assertTrue(negativeResult.isEmpty());

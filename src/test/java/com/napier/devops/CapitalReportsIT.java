@@ -2,7 +2,7 @@ package com.napier.devops;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 /**
@@ -17,7 +17,7 @@ public class CapitalReportsIT extends DatabaseIT {
     public void testAllCapitalCities() {
         CapitalReports reports = new CapitalReports(con);
 
-        ArrayList<CapitalCity> capitals =
+        List<CapitalCity> capitals =
                 reports.getAllCapitalCities();
 
         assertEquals(232, capitals.size());
@@ -37,7 +37,7 @@ public class CapitalReportsIT extends DatabaseIT {
     public void testCapitalCitiesByContinent() {
         CapitalReports reports = new CapitalReports(con);
 
-        ArrayList<CapitalCity> capitals =
+        List<CapitalCity> capitals =
                 reports.getCapitalCitiesByContinent("Asia");
 
         assertEquals(51, capitals.size());
@@ -57,7 +57,7 @@ public class CapitalReportsIT extends DatabaseIT {
     public void testCapitalCitiesByRegion() {
         CapitalReports reports = new CapitalReports(con);
 
-        ArrayList<CapitalCity> capitals =
+        List<CapitalCity> capitals =
                 reports.getCapitalCitiesByRegion("Southeast Asia");
 
         assertEquals(11, capitals.size());
@@ -77,7 +77,7 @@ public class CapitalReportsIT extends DatabaseIT {
     public void testTopNCapitalCitiesWorld() {
         CapitalReports reports = new CapitalReports(con);
 
-        ArrayList<CapitalCity> capitals =
+        List<CapitalCity> capitals =
                 reports.getTopNCapitalCitiesWorld(5);
 
         assertEquals(5, capitals.size());
@@ -97,7 +97,7 @@ public class CapitalReportsIT extends DatabaseIT {
     public void testTopNCapitalCitiesContinent() {
         CapitalReports reports = new CapitalReports(con);
 
-        ArrayList<CapitalCity> capitals =
+        List<CapitalCity> capitals =
                 reports.getTopNCapitalCitiesContinent("Asia", 5);
 
         assertEquals(5, capitals.size());
@@ -117,7 +117,7 @@ public class CapitalReportsIT extends DatabaseIT {
     public void testTopNCapitalCitiesRegion() {
         CapitalReports reports = new CapitalReports(con);
 
-        ArrayList<CapitalCity> capitals =
+        List<CapitalCity> capitals =
                 reports.getTopNCapitalCitiesRegion("Southeast Asia", 5);
 
         assertEquals(5, capitals.size());
@@ -136,7 +136,7 @@ public class CapitalReportsIT extends DatabaseIT {
     public void testUnknownContinentReturnsEmptyList() {
         CapitalReports reports = new CapitalReports(con);
 
-        ArrayList<CapitalCity> capitals =
+        List<CapitalCity> capitals =
                 reports.getCapitalCitiesByContinent("Atlantis");
 
         assertTrue(capitals.isEmpty());

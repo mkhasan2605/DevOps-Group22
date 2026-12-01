@@ -1,7 +1,7 @@
 package com.napier.devops;
 
 import java.sql.Connection;
-import java.util.ArrayList;
+import java.util.List;
 
 /**
  * UC05 population information: the population of the world (R26), a continent (R27),
@@ -28,7 +28,7 @@ public class PlacePopulationReports {
      * @return the world's population, named "World"
      */
     public PlacePopulation getWorldPopulation() {
-        ArrayList<PlacePopulation> rows = QueryRunner.query(con,
+        List<PlacePopulation> rows = QueryRunner.query(con,
                 "SELECT 'World' AS Name, SUM(Population) AS Population FROM country",
                 rs -> new PlacePopulation(rs.getString("Name"), rs.getLong("Population")));
         return rows.get(0);
@@ -129,7 +129,7 @@ public class PlacePopulationReports {
             }
             params[i] = placeNames[i].trim();
         }
-        ArrayList<PlacePopulation> rows = QueryRunner.query(con, sql,
+        List<PlacePopulation> rows = QueryRunner.query(con, sql,
                 rs -> new PlacePopulation(rs.getString("Name"), rs.getLong("Population")),
                 params);
         return rows.isEmpty() ? null : rows.get(0);
