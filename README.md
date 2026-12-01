@@ -33,6 +33,8 @@ See [Functional Requirements and Evidence](#functional-requirements-and-evidence
 | Kyaw Zin Hein  | 40840483             | raysharris822-sketch |
 | Ye Yint Aung   | 40840498             | YeYintAungg          |
 
+Shan Htet Aung left the team after Code Review 1; his remaining tasks were reassigned.
+
 ## Technologies
 
 - Java 17
