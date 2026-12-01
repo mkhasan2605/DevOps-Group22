@@ -1,5 +1,6 @@
-# CI: start the world database, build the jar and run unit and integration tests with Maven,
-# then run the app in Docker against the database.
+# CI: three jobs run in parallel. Unit tests, integration tests against the world database,
+# and a build that runs the app in Docker against the database.
+# On master only, a deploy job then publishes the reports to the output branch and releases app.jar.
 # The app's database location (db:3306) and start-up delay are set by the ENTRYPOINT in the Dockerfile.
 name: CI
 
@@ -8,7 +9,31 @@ on:
   pull_request:
 
 jobs:
-  build:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run unit tests
+        run: mvn -B test --file pom.xml
+
+      - name: Upload unit test coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: target/site/jacoco/jacoco.xml
+          flags: unit
+          fail_ci_if_error: false
+
+  integration-tests:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out code
@@ -25,16 +50,36 @@ jobs:
       - name: Start database
         run: docker compose up -d --wait db
 
-      - name: Build jar and run unit and integration tests
-        run: mvn -B verify --file pom.xml
+      - name: Run integration tests
+        run: mvn -B verify -DskipUnitTests=true --file pom.xml
 
-      # Merged unit + integration test coverage from JaCoCo, shown by the README coverage badge.
-      - name: Upload coverage to Codecov
+      - name: Upload integration test coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: target/site/jacoco-merged/jacoco.xml
+          files: target/site/jacoco-it/jacoco.xml
+          flags: integration
           fail_ci_if_error: false
+
+      - name: Clean up
+        if: always()
+        run: docker compose down -v
+
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build jar
+        run: mvn -B package -DskipTests --file pom.xml
 
       - name: Run app against database
         run: docker compose up --build --exit-code-from app
@@ -47,6 +92,56 @@ jobs:
           path: reports/
           if-no-files-found: error
 
+      # Master only: keep the console reports (R01-R06, R12-R32) next to the R07-R11 files.
+      - name: Save console report output
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: docker compose logs --no-color --no-log-prefix app > reports/console-reports.txt
+
+      - name: Upload files for deployment
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v7
+        with:
+          name: deploy-files
+          path: |
+            reports/
+            target/app.jar
+          if-no-files-found: error
+
       - name: Clean up
         if: always()
         run: docker compose down -v
+
+  # Runs only for pushes to master, and only after all three jobs pass.
+  deploy:
+    needs: [unit-tests, integration-tests, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Download files from the build
+        uses: actions/download-artifact@v8
+        with:
+          name: deploy-files
+
+      - name: Publish reports to the output branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: output
+          folder: reports
+          clean: true
+
+      # A pre-release per deploy, so the release badge keeps showing the versioned release.
+      - name: Release app.jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "build-${{ github.run_number }}" target/app.jar
+          --repo "${{ github.repository }}"
+          --target "${{ github.sha }}"
+          --prerelease
+          --title "Build ${{ github.run_number }}"
+          --notes "Automatic deploy of master at ${{ github.sha }}. Report files are on the output branch."

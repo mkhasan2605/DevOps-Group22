@@ -267,9 +267,17 @@ New integration test classes should `extend DatabaseIT`, which opens one connect
 
 ### 9.3 Code coverage
 
-`mvn verify` also measures code coverage with JaCoCo. Unit and integration test coverage are recorded separately and merged into one report. Open `target/site/jacoco-merged/index.html` in a browser to see which lines are tested.
+`mvn verify` also measures code coverage with JaCoCo. Unit and integration test coverage are recorded separately and then merged:
 
-CI uploads the same report to [Codecov](https://codecov.io/gh/mkhasan2605/DevOps-Group22). The coverage badge in the README shows the figure for `master`.
+| Report                                  | Covers                      |
+|-----------------------------------------|-----------------------------|
+| `target/site/jacoco/index.html`         | Unit tests                  |
+| `target/site/jacoco-it/index.html`      | Integration tests           |
+| `target/site/jacoco-merged/index.html`  | Both together               |
+
+Open one in a browser to see which lines are tested. To run only the integration tests, use `mvn verify -DskipUnitTests=true`.
+
+CI uploads the unit and integration reports to [Codecov](https://codecov.io/gh/mkhasan2605/DevOps-Group22), which combines them. The coverage badge in the README shows the figure for `master`.
 
 ## 10. Configure and verify the MySQL database
 
@@ -353,23 +361,40 @@ docker compose down -v
 
 ## 12. Check GitHub Actions
 
-The workflow in `.github/workflows/main.yml` runs on every push and pull request. It:
+The workflow in `.github/workflows/main.yml` runs on every push and pull request. Each job sets up Java 17 (Temurin), and three jobs run in parallel:
 
-1. Sets up Java 17 (Temurin).
-2. Starts the world database with `docker compose up -d --wait db` and waits until it is healthy.
-3. Runs `mvn -B verify`, which builds the jar and runs the unit tests and the `*IT` integration tests against the database.
-4. Uploads the merged JaCoCo coverage report to Codecov, using the `CODECOV_TOKEN` repository secret.
-5. Runs `docker compose up --build --exit-code-from app`, so the app runs every report against the real database.
-6. Uploads the R07-R11 report files as the **city-reports** artifact. Download it from the run's summary page under *Artifacts*.
-7. Runs `docker compose down -v` to clean up, even if an earlier step failed.
+| Job                 | What it does                                                                                                                                                                                                                |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `unit-tests`        | Runs `mvn -B test` (the `*Test` classes, no database) and uploads unit test coverage to Codecov                                                                                                                             |
+| `integration-tests` | Starts the world database with `docker compose up -d --wait db`, runs `mvn -B verify -DskipUnitTests=true` (the `*IT` classes) and uploads integration test coverage to Codecov                                                |
+| `build`             | Builds `app.jar`, runs `docker compose up --build --exit-code-from app` so the app runs every report against the real database, and uploads the R07-R11 files as the **city-reports** artifact (see the run's *Artifacts*) |
+
+The Codecov uploads use the `CODECOV_TOKEN` repository secret. Jobs that start the database run `docker compose down -v` at the end, even if an earlier step failed.
 
 To check a run:
 
 1. Open the repository on GitHub and select **Actions**.
 2. Open the run for your latest commit.
-3. If a step failed, open it and read the log. A failure in step 3 means a test failed; a failure in step 5 usually means a report query failed or the app could not connect.
+3. If a job failed, open it and read the log. A failure in `unit-tests` or `integration-tests` means a test failed; a failure in `build` usually means a report query failed or the app could not connect.
 
 **Success check:** the run for your latest commit is green.
+
+### 12.1 Deployment (master only)
+
+When a commit is pushed or merged to `master`, the `build` job also saves the console output of every report as `reports/console-reports.txt`. If all three jobs pass, a fourth **deploy** job then:
+
+1. Publishes the `reports/` folder (the R07-R11 files and `console-reports.txt`) to the [`output`](https://github.com/mkhasan2605/DevOps-Group22/tree/output) branch, replacing the previous files.
+2. Creates a pre-release named **Build N** with `app.jar` attached, on the [Releases](https://github.com/mkhasan2605/DevOps-Group22/releases) page.
+
+Pushes to other branches and pull requests never deploy. Versioned releases such as `v1.0.0` are created by hand from `master` and are not pre-releases, so the README release badge shows them.
+
+To run a deployed jar, start the database ([10.1](#101-start-the-database)) and run:
+
+```powershell
+java -jar app.jar
+```
+
+**Success check:** after a merge to `master`, the deploy job is green, the `output` branch has the latest report files and the newest **Build N** release has `app.jar` attached.
 
 ## 13. Use the team Git workflow
 
