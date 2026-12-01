@@ -81,8 +81,12 @@ jobs:
       - name: Build jar
         run: mvn -B package -DskipTests --file pom.xml
 
+      # Create reports/ first so the runner owns it; otherwise Docker creates it as root
+      # and the console report below cannot be written there.
       - name: Run app against database
-        run: docker compose up --build --exit-code-from app
+        run: |
+          mkdir -p reports
+          docker compose up --build --exit-code-from app
 
       # R07-R11 list every city, so they are written to files rather than the log.
       - name: Upload city reports (R07-R11)
