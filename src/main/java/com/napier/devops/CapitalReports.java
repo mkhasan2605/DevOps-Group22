@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * UC03 capital city reports (R17-R22). Every report lists capital cities from
@@ -32,7 +33,7 @@ public class CapitalReports {
      *
      * @return all capital cities, largest population first
      */
-    public ArrayList<CapitalCity> getAllCapitalCities() {
+    public List<CapitalCity> getAllCapitalCities() {
         return run(BASE_SELECT + ORDER_BY);
     }
 
@@ -42,7 +43,7 @@ public class CapitalReports {
      * @param continent continent name, e.g. "Asia"
      * @return capital cities in the continent, largest population first
      */
-    public ArrayList<CapitalCity> getCapitalCitiesByContinent(String continent) {
+    public List<CapitalCity> getCapitalCitiesByContinent(String continent) {
         return run(BASE_SELECT + "WHERE country.Continent = ? " + ORDER_BY, continent);
     }
 
@@ -52,7 +53,7 @@ public class CapitalReports {
      * @param region region name, e.g. "Southeast Asia"
      * @return capital cities in the region, largest population first
      */
-    public ArrayList<CapitalCity> getCapitalCitiesByRegion(String region) {
+    public List<CapitalCity> getCapitalCitiesByRegion(String region) {
         return run(BASE_SELECT + "WHERE country.Region = ? " + ORDER_BY, region);
     }
 
@@ -62,7 +63,7 @@ public class CapitalReports {
      * @param n number of capital cities to return; must be positive
      * @return the top N capital cities, or an empty list if n is not positive
      */
-    public ArrayList<CapitalCity> getTopNCapitalCitiesWorld(int n) {
+    public List<CapitalCity> getTopNCapitalCitiesWorld(int n) {
         if (!QueryRunner.isValidLimit(n)) {
             return new ArrayList<>();
         }
@@ -76,7 +77,7 @@ public class CapitalReports {
      * @param n         number of capital cities to return; must be positive
      * @return the top N capital cities, or an empty list if n is not positive
      */
-    public ArrayList<CapitalCity> getTopNCapitalCitiesContinent(String continent, int n) {
+    public List<CapitalCity> getTopNCapitalCitiesContinent(String continent, int n) {
         if (!QueryRunner.isValidLimit(n)) {
             return new ArrayList<>();
         }
@@ -91,7 +92,7 @@ public class CapitalReports {
      * @param n      number of capital cities to return; must be positive
      * @return the top N capital cities, or an empty list if n is not positive
      */
-    public ArrayList<CapitalCity> getTopNCapitalCitiesRegion(String region, int n) {
+    public List<CapitalCity> getTopNCapitalCitiesRegion(String region, int n) {
         if (!QueryRunner.isValidLimit(n)) {
             return new ArrayList<>();
         }
@@ -99,7 +100,7 @@ public class CapitalReports {
                 region, n);
     }
 
-    private ArrayList<CapitalCity> run(String sql, Object... params) {
+    private List<CapitalCity> run(String sql, Object... params) {
         return QueryRunner.query(con, sql, CapitalReports::mapCapital, params);
     }
 

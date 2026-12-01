@@ -7,6 +7,8 @@ package com.napier.devops;
  */
 public class ReportException extends RuntimeException {
 
+    private static final long serialVersionUID = 1L;
+
     /**
      * Creates the exception.
      *
