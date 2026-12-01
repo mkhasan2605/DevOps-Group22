@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CountryReportsIT extends DatabaseIT {
 
     @Test
-    void r01_allCountriesReturns239Countries() {
+    void r01AllCountriesReturns239Countries() {
         CountryReports reports = new CountryReports(con);
         List<Country> countries = reports.getAllCountriesByPopulation();
 
@@ -27,7 +27,7 @@ class CountryReportsIT extends DatabaseIT {
     }
 
     @Test
-    void r02_countriesInAsiaReturns51Countries() {
+    void r02CountriesInAsiaReturns51Countries() {
         CountryReports reports = new CountryReports(con);
         List<Country> countries = reports.getCountriesByContinent("Asia");
 
@@ -35,7 +35,7 @@ class CountryReportsIT extends DatabaseIT {
     }
 
     @Test
-    void r03_countriesInSoutheastAsiaReturns11Countries() {
+    void r03CountriesInSoutheastAsiaReturns11Countries() {
         CountryReports reports = new CountryReports(con);
         List<Country> countries = reports.getCountriesByRegion("Southeast Asia");
 
@@ -43,7 +43,7 @@ class CountryReportsIT extends DatabaseIT {
     }
 
     @Test
-    void r04_top5CountriesInWorld() {
+    void r04Top5CountriesInWorld() {
         CountryReports reports = new CountryReports(con);
         List<Country> countries = reports.getTopNCountriesWorld(5);
 
@@ -56,7 +56,7 @@ class CountryReportsIT extends DatabaseIT {
     }
 
     @Test
-    void r05_top5CountriesInEurope() {
+    void r05Top5CountriesInEurope() {
         CountryReports reports = new CountryReports(con);
         List<Country> countries = reports.getTopNCountriesContinent("Europe", 5);
 
@@ -69,7 +69,7 @@ class CountryReportsIT extends DatabaseIT {
     }
 
     @Test
-    void r06_top5CountriesInWesternEurope() {
+    void r06Top5CountriesInWesternEurope() {
         CountryReports reports = new CountryReports(con);
         List<Country> countries = reports.getTopNCountriesRegion("Western Europe", 5);
 
