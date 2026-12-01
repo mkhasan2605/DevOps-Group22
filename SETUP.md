@@ -253,12 +253,31 @@ This runs the unit tests (`*Test` classes) through Maven Surefire. They do not n
 
 ### 9.2 Integration tests
 
-`CapitalReportsIT` runs real queries against the world database on `localhost:33060`. Classes named `*IT` are **not** run by `mvn test` or `mvn package`, so run them from IntelliJ:
+Integration tests are classes named `*IT` (e.g. `CapitalReportsIT`). They run real queries against the world database on `localhost:33060`, so start the database first (see [10.1](#101-start-the-database)), then run:
 
-1. Start the database (see [10.1](#101-start-the-database)).
-2. Right-click `src/test/java/com/napier/devops/CapitalReportsIT.java` and choose **Run**.
+```powershell
+mvn clean verify
+```
+
+`mvn verify` runs the unit tests (Surefire) and then the integration tests (Maven Failsafe). `mvn test` and `mvn package` do not run integration tests, so they work without a database. Integration test results are written to `target/failsafe-reports/`. You can also run one class from IntelliJ: right-click it and choose **Run**.
+
+New integration test classes should `extend DatabaseIT`, which opens one connection before the class runs and closes it afterwards; use its `con` field. To connect somewhere else, set the `DB_LOCATION` (default `localhost:33060`), `DB_USER` and `DB_PASSWORD` environment variables.
 
 **Success check:** the tests actually ran (the summary shows the expected number of tests) and none failed. A green build with zero tests is not evidence that anything was tested.
+
+### 9.3 Code coverage
+
+`mvn verify` also measures code coverage with JaCoCo. Unit and integration test coverage are recorded separately and then merged:
+
+| Report                                  | Covers                      |
+|-----------------------------------------|-----------------------------|
+| `target/site/jacoco/index.html`         | Unit tests                  |
+| `target/site/jacoco-it/index.html`      | Integration tests           |
+| `target/site/jacoco-merged/index.html`  | Both together               |
+
+Open one in a browser to see which lines are tested. To run only the integration tests, use `mvn verify -DskipUnitTests=true`.
+
+CI uploads the unit and integration reports to [Codecov](https://codecov.io/gh/mkhasan2605/DevOps-Group22), which combines them. The coverage badge in the README shows the figure for `master`.
 
 ## 10. Configure and verify the MySQL database
 
@@ -342,23 +361,40 @@ docker compose down -v
 
 ## 12. Check GitHub Actions
 
-The workflow in `.github/workflows/main.yml` runs on every push and pull request. It:
+The workflow in `.github/workflows/main.yml` runs on every push and pull request. Each job sets up Java 17 (Temurin), and three jobs run in parallel:
 
-1. Sets up Java 17 (Temurin).
-2. Runs `mvn -B package`, which compiles the code and runs the unit tests.
-3. Runs `docker compose up --build --exit-code-from app`, so the app runs every report against the real database.
-4. Uploads the R07-R11 report files as the **city-reports** artifact. Download it from the run's summary page under *Artifacts*.
-5. Runs `docker compose down -v` to clean up, even if an earlier step failed.
+| Job                 | What it does                                                                                                                                                                                                                |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `unit-tests`        | Runs `mvn -B test` (the `*Test` classes, no database) and uploads unit test coverage to Codecov                                                                                                                             |
+| `integration-tests` | Starts the world database with `docker compose up -d --wait db`, runs `mvn -B verify -DskipUnitTests=true` (the `*IT` classes) and uploads integration test coverage to Codecov                                                |
+| `build`             | Builds `app.jar`, runs `docker compose up --build --exit-code-from app` so the app runs every report against the real database, and uploads the R07-R11 files as the **city-reports** artifact (see the run's *Artifacts*) |
 
-The workflow does **not** run the `*IT` integration tests yet.
+The Codecov uploads use the `CODECOV_TOKEN` repository secret. Jobs that start the database run `docker compose down -v` at the end, even if an earlier step failed.
 
 To check a run:
 
 1. Open the repository on GitHub and select **Actions**.
 2. Open the run for your latest commit.
-3. If a step failed, open it and read the log. A failure in step 3 usually means a report query failed or the app could not connect.
+3. If a job failed, open it and read the log. A failure in `unit-tests` or `integration-tests` means a test failed; a failure in `build` usually means a report query failed or the app could not connect.
 
 **Success check:** the run for your latest commit is green.
+
+### 12.1 Deployment (master only)
+
+When a commit is pushed or merged to `master`, the `build` job also saves the console output of every report as `reports/console-reports.txt`. If all three jobs pass, a fourth **deploy** job then:
+
+1. Publishes the `reports/` folder (the R07-R11 files and `console-reports.txt`) to the [`output`](https://github.com/mkhasan2605/DevOps-Group22/tree/output) branch, replacing the previous files.
+2. Creates a pre-release named **Build N** with `app.jar` attached, on the [Releases](https://github.com/mkhasan2605/DevOps-Group22/releases) page.
+
+Pushes to other branches and pull requests never deploy. Versioned releases such as `v1.0.0` are created by hand from `master` and are not pre-releases, so the README release badge shows them.
+
+To run a deployed jar, start the database ([10.1](#101-start-the-database)) and run:
+
+```powershell
+java -jar app.jar
+```
+
+**Success check:** after a merge to `master`, the deploy job is green, the `output` branch has the latest report files and the newest **Build N** release has `app.jar` attached.
 
 ## 13. Use the team Git workflow
 
@@ -422,6 +458,14 @@ git pull origin develop
 ```
 
 You can then start the next task from the updated branch.
+
+### 13.5 Report a bug
+
+1. On GitHub, open **Issues → New issue** and choose **Bug report**.
+2. Fill in the summary, steps to reproduce, expected result, actual result and environment.
+3. Submit it. The issue gets the `bug` label automatically.
+
+Fix the bug in a branch from `develop`, and put `Fixes #<bug issue number>` in the PR description so the issue closes when the PR is merged.
 
 ## 14. Troubleshooting
 

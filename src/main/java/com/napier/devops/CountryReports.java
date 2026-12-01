@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * UC01 country reports (R01-R06). Every report lists countries from largest
@@ -33,7 +34,7 @@ public class CountryReports {
      *
      * @return all countries, largest population first
      */
-    public ArrayList<Country> getAllCountriesByPopulation() {
+    public List<Country> getAllCountriesByPopulation() {
         return run(BASE_SELECT + ORDER_BY);
     }
 
@@ -43,7 +44,7 @@ public class CountryReports {
      * @param continent continent name, e.g. "Asia"
      * @return countries in the continent, largest population first
      */
-    public ArrayList<Country> getCountriesByContinent(String continent) {
+    public List<Country> getCountriesByContinent(String continent) {
         return run(BASE_SELECT + "WHERE country.Continent = ? " + ORDER_BY, continent);
     }
 
@@ -53,7 +54,7 @@ public class CountryReports {
      * @param region region name, e.g. "Southeast Asia"
      * @return countries in the region, largest population first
      */
-    public ArrayList<Country> getCountriesByRegion(String region) {
+    public List<Country> getCountriesByRegion(String region) {
         return run(BASE_SELECT + "WHERE country.Region = ? " + ORDER_BY, region);
     }
 
@@ -63,7 +64,7 @@ public class CountryReports {
      * @param n number of countries to return; must be positive
      * @return the top N countries, or an empty list if n is not positive
      */
-    public ArrayList<Country> getTopNCountriesWorld(int n) {
+    public List<Country> getTopNCountriesWorld(int n) {
         if (!QueryRunner.isValidLimit(n)) {
             return new ArrayList<>();
         }
@@ -77,7 +78,7 @@ public class CountryReports {
      * @param n         number of countries to return; must be positive
      * @return the top N countries, or an empty list if n is not positive
      */
-    public ArrayList<Country> getTopNCountriesContinent(String continent, int n) {
+    public List<Country> getTopNCountriesContinent(String continent, int n) {
         if (!QueryRunner.isValidLimit(n)) {
             return new ArrayList<>();
         }
@@ -92,7 +93,7 @@ public class CountryReports {
      * @param n      number of countries to return; must be positive
      * @return the top N countries, or an empty list if n is not positive
      */
-    public ArrayList<Country> getTopNCountriesRegion(String region, int n) {
+    public List<Country> getTopNCountriesRegion(String region, int n) {
         if (!QueryRunner.isValidLimit(n)) {
             return new ArrayList<>();
         }
@@ -100,7 +101,7 @@ public class CountryReports {
                 region, n);
     }
 
-    private ArrayList<Country> run(String sql, Object... params) {
+    private List<Country> run(String sql, Object... params) {
         return QueryRunner.query(con, sql, CountryReports::mapCountry, params);
     }
 

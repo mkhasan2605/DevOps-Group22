@@ -10,6 +10,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -67,7 +68,7 @@ public class CityReports {
 
     /** R07: writes all cities in the world to R07_All_Cities.txt. */
     public void reportAllCities() {
-        ArrayList<City> cities = QueryRunner.query(con,
+        List<City> cities = QueryRunner.query(con,
                 "SELECT " + COLUMNS + FROM + ORDER_BY, CityReports::mapCity);
 
         writeFile("R07_All_Cities.txt", "R07: All Cities Worldwide", writer -> {
@@ -111,7 +112,7 @@ public class CityReports {
      * @param n number of cities to return; must be positive
      * @return the top N cities, or an empty list if n is not positive
      */
-    public ArrayList<City> getTopNCitiesWorld(int n) {
+    public List<City> getTopNCitiesWorld(int n) {
         return topN("", n);
     }
 
@@ -122,7 +123,7 @@ public class CityReports {
      * @param n         number of cities to return; must be positive
      * @return the top N cities, or an empty list if n is not positive
      */
-    public ArrayList<City> getTopNCitiesContinent(String continent, int n) {
+    public List<City> getTopNCitiesContinent(String continent, int n) {
         return topN("WHERE country.Continent = ? ", n, continent);
     }
 
@@ -133,7 +134,7 @@ public class CityReports {
      * @param n      number of cities to return; must be positive
      * @return the top N cities, or an empty list if n is not positive
      */
-    public ArrayList<City> getTopNCitiesRegion(String region, int n) {
+    public List<City> getTopNCitiesRegion(String region, int n) {
         return topN("WHERE country.Region = ? ", n, region);
     }
 
@@ -144,7 +145,7 @@ public class CityReports {
      * @param n       number of cities to return; must be positive
      * @return the top N cities, or an empty list if n is not positive
      */
-    public ArrayList<City> getTopNCitiesCountry(String country, int n) {
+    public List<City> getTopNCitiesCountry(String country, int n) {
         return topN("WHERE country.Name = ? ", n, country);
     }
 
@@ -155,7 +156,7 @@ public class CityReports {
      * @param n        number of cities to return; must be positive
      * @return the top N cities, or an empty list if n is not positive
      */
-    public ArrayList<City> getTopNCitiesDistrict(String district, int n) {
+    public List<City> getTopNCitiesDistrict(String district, int n) {
         return topN("WHERE " + DISTRICT_NAME + " = ? ", n, district);
     }
 
@@ -166,7 +167,7 @@ public class CityReports {
      * @param n      LIMIT value
      * @param filter value for the WHERE placeholder, if there is one
      */
-    private ArrayList<City> topN(String where, int n, Object... filter) {
+    private List<City> topN(String where, int n, Object... filter) {
         if (!QueryRunner.isValidLimit(n)) {
             return new ArrayList<>();
         }
@@ -185,7 +186,7 @@ public class CityReports {
      * @param groupColumn SQL expression the cities are grouped by
      */
     private void writeGroupedReport(String fileName, String title, String groupColumn) {
-        ArrayList<GroupedCity> rows = QueryRunner.query(con,
+        List<GroupedCity> rows = QueryRunner.query(con,
                 "SELECT " + groupColumn + " AS GroupName, " + COLUMNS + FROM
                         + "ORDER BY " + groupColumn + ", CAST(" + groupColumn + " AS BINARY), "
                         + "city.Population DESC, city.Name ASC",
