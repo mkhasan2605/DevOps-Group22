@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Integration tests for the top-N city reports (R12-R16) in {@link CityReports}.
  * Requires the world database to be running ({@code docker compose up -d db}).
  */
-public class CityReportsTopNIT extends DatabaseIT {
+class CityReportsTopNIT extends DatabaseIT {
 
     // R12: top N cities in the world
     @Test

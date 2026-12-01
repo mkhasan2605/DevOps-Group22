@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * on purpose, so we can check how it behaves with bad input
  * and with no database.
  */
-public class CityReportsTopNTest {
+class CityReportsTopNTest {
 
     // R12: top N cities in the world
     @Test

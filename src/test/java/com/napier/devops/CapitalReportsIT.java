@@ -10,11 +10,11 @@ import static org.junit.jupiter.api.Assertions.*;
  * Uses the shared database connection provided by DatabaseIT.
  * Requires the world database to be running through Docker.
  */
-public class CapitalReportsIT extends DatabaseIT {
+class CapitalReportsIT extends DatabaseIT {
 
     // R17 - All capital cities in the world
     @Test
-    public void testAllCapitalCities() {
+    void testAllCapitalCities() {
         CapitalReports reports = new CapitalReports(con);
 
         List<CapitalCity> capitals =
@@ -34,7 +34,7 @@ public class CapitalReportsIT extends DatabaseIT {
 
     // R18 - All capital cities in a continent
     @Test
-    public void testCapitalCitiesByContinent() {
+    void testCapitalCitiesByContinent() {
         CapitalReports reports = new CapitalReports(con);
 
         List<CapitalCity> capitals =
@@ -54,7 +54,7 @@ public class CapitalReportsIT extends DatabaseIT {
 
     // R19 - All capital cities in a region
     @Test
-    public void testCapitalCitiesByRegion() {
+    void testCapitalCitiesByRegion() {
         CapitalReports reports = new CapitalReports(con);
 
         List<CapitalCity> capitals =
@@ -74,7 +74,7 @@ public class CapitalReportsIT extends DatabaseIT {
 
     // R20 - Top N capital cities worldwide
     @Test
-    public void testTopNCapitalCitiesWorld() {
+    void testTopNCapitalCitiesWorld() {
         CapitalReports reports = new CapitalReports(con);
 
         List<CapitalCity> capitals =
@@ -94,7 +94,7 @@ public class CapitalReportsIT extends DatabaseIT {
 
     // R21 - Top N capital cities in a continent
     @Test
-    public void testTopNCapitalCitiesContinent() {
+    void testTopNCapitalCitiesContinent() {
         CapitalReports reports = new CapitalReports(con);
 
         List<CapitalCity> capitals =
@@ -114,7 +114,7 @@ public class CapitalReportsIT extends DatabaseIT {
 
     // R22 - Top N capital cities in a region
     @Test
-    public void testTopNCapitalCitiesRegion() {
+    void testTopNCapitalCitiesRegion() {
         CapitalReports reports = new CapitalReports(con);
 
         List<CapitalCity> capitals =
@@ -133,7 +133,7 @@ public class CapitalReportsIT extends DatabaseIT {
     }
     // Unknown continent should return no capital cities
     @Test
-    public void testUnknownContinentReturnsEmptyList() {
+    void testUnknownContinentReturnsEmptyList() {
         CapitalReports reports = new CapitalReports(con);
 
         List<CapitalCity> capitals =
